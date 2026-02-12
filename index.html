@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Farhan 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    height:100vh;
+    overflow:hidden;
+    background: linear-gradient(135deg,#ffd6e8,#e0c3fc);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.hero-bg {
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:url("hero.jpg") center/cover;
+    filter: blur(10px) brightness(0.7);
+    z-index:-2;
+}
+
+.overlay {
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(255,192,203,0.3);
+    z-index:-1;
+}
+
+.card {
+    width:650px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter: blur(20px);
+    border-radius:25px;
+    padding:50px;
+    text-align:center;
+    box-shadow:0 20px 50px rgba(0,0,0,0.3);
+}
+
+h1 {
+    color:white;
+    font-weight:500;
+    font-size:28px;
+}
+
+button {
+    padding:12px 28px;
+    margin:15px;
+    border:none;
+    border-radius:30px;
+    font-size:15px;
+    cursor:pointer;
+    background:white;
+    color:#ff4d88;
+    transition:0.3s;
+}
+
+button:hover {
+    transform:scale(1.1);
+}
+
+.floating-hearts span {
+    position:absolute;
+    color:pink;
+    font-size:20px;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+    0% {transform:translateY(100vh); opacity:0;}
+    50% {opacity:1;}
+    100% {transform:translateY(-10vh); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero-bg"></div>
+<div class="overlay"></div>
+
+<audio autoplay loop>
+    <source src="admiring.mp3" type="audio/mp3">
+</audio>
+
+<div class="card" id="card">
+    <h1>Farhan… I made something for you 💖</h1>
+    <button onclick="startQuiz()">Start</button>
+</div>
+
+<div class="floating-hearts" id="hearts"></div>
+
+<script>
+
+let questions = [
+"Q1. What’s the most favorite part of me you like? 💕",
+"Q2. What do you think is the most powerful thing in our relationship? ✨",
+"Q3. Do you love me? 🥺",
+"Farhan… will you be my Valentine? 💍💖"
+];
+
+let current = 0;
+
+function startQuiz(){
+    showQuestion();
+}
+
+function showQuestion(){
+    if(current < questions.length){
+
+        let options = "";
+
+        if(current == 0){
+            options = `
+            <button onclick="next()">My smile</button>
+            <button onclick="next()">My eyes</button>
+            <button onclick="next()">My personality</button>
+            <button onclick="next()">Everything 😌</button>`;
+        }
+
+        if(current == 1){
+            options = `
+            <button onclick="next()">Trust</button>
+            <button onclick="next()">Communication</button>
+            <button onclick="next()">Loyalty</button>
+            <button onclick="next()">Our emotional connection</button>`;
+        }
+
+        if(current == 2){
+            options = `
+            <button onclick="next()">Yes</button>
+            <button onclick="next()">Obviously</button>
+            <button onclick="next()">Forever</button>
+            <button onclick="next()">More than anything</button>`;
+        }
+
+        if(current == 3){
+            document.querySelector(".hero-bg").style.background = "url('final.jpg') center/cover";
+            options = `
+            <button onclick="finalYes()">YES 💖</button>
+            <button onmouseover="move(this)">No 🙈</button>`;
+        }
+
+        document.getElementById("card").innerHTML =
+        `<h1>${questions[current]}</h1>${options}`;
+
+    }
+}
+
+function next(){
+    current++;
+    showQuestion();
+}
+
+function move(btn){
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*500+"px";
+    btn.style.top=Math.random()*300+"px";
+}
+
+function finalYes(){
+    document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:linear-gradient(135deg,#ffd6e8,#e0c3fc);font-family:Poppins;text-align:center;">
+        <div>
+            <h1 style="color:white;font-size:40px;">You’re officially my Valentine 💖</h1>
+            <p style="color:white;font-size:20px;">I’ll keep admiring you forever.</p>
+        </div>
+    </div>`;
+    confetti();
+}
+
+function confetti(){
+    for(let i=0;i<100;i++){
+        let div=document.createElement("div");
+        div.style.position="absolute";
+        div.style.width="8px";
+        div.style.height="8px";
+        div.style.background="white";
+        div.style.top=Math.random()*100+"vh";
+        div.style.left=Math.random()*100+"vw";
+        div.style.animation="float 4s linear";
+        document.body.appendChild(div);
+    }
+}
+
+function createHearts(){
+    const hearts=document.getElementById("hearts");
+    for(let i=0;i<15;i++){
+        let span=document.createElement("span");
+        span.innerHTML="❤";
+        span.style.left=Math.random()*100+"vw";
+        span.style.animationDuration=(5+Math.random()*5)+"s";
+        hearts.appendChild(span);
+    }
+}
+
+createHearts();
+
+</script>
+
+</body>
+</html>
